@@ -2143,6 +2143,8 @@ class TabularModel:
             )
         if self.config.task == "regression":
             assert aggregate != "hard_voting", "hard_voting is only available for classification"
+        if self.config.task == "regression":
+            assert len(self.config.target) == 1, "Bagging does not support multi-target classification"
         cv = self._check_cv(cv)
         prep_dl_kwargs, prep_model_kwargs, train_kwargs = self._split_kwargs(kwargs)
         pred_prob_l = []
