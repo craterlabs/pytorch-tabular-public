@@ -365,6 +365,7 @@ class BaseModel(pl.LightningModule, metaclass=ABCMeta):
                             prog_bar=False,
                         )
                     _metrics.append(_metric)
+                    start_index = end_index
                 avg_metric = torch.stack(_metrics, dim=0).sum()
             metrics.append(avg_metric)
             self.log(
